@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrispine Tech Solution - Bwalya Chrispine | Web Development & Tech Services</title>
+    <meta name="description" content="Professional web development, game development, and tech solutions by Bwalya Chrispine (The Chris) - Computer Science student from Zambia specializing in modern digital solutions.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f9fafb;
+        }
+
+        /* CSS Variables - Zambian Colors */
+        :root {
+            --zambian-green: #198038;
+            --zambian-red: #de2910;
+            --zambian-orange: #ef7f00;
+            --zambian-black: #000000;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--zambian-green) 0%, var(--zambian-orange) 100%);
+        }
+
+        .zambian-flag-accent {
+            background: linear-gradient(to right, var(--zambian-green) 25%, var(--zambian-red) 25%, var(--zambian-red) 50%, var(--zambian-orange) 50%, var(--zambian-orange) 75%, var(--zambian-black) 75%);
+            height: 4px;
+        }
+
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23198038' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-circle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .logo-text h1 {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--zambian-green);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links button:hover,
+        .nav-links button.active {
+            color: var(--zambian-green);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: 16rem;
+            background: white;
+            box-shadow: -10px 0 25px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-content {
+            padding: 1.5rem;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links button {
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--gray-700);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav-links button:hover {
+            color: var(--zambian-green);
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .mobile-overlay.show {
+            display: block;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .section-title .accent-line {
+            width: 6rem;
+            height: 4px;
+            background: var(--zambian-orange);
+            margin: 0 auto 1.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--zambian-orange);
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            line-height: 1.1;
+        }
+
+        .hero-title .highlight {
+            color: var(--zambian-green);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background: var(--zambian-green);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #166030;
+            box-shadow: 0 10px 25px rgba(25,128,56,0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--zambian-orange);
+            font-weight: 600;
+            border: 2px solid var(--zambian-orange);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--zambian-orange);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-container {
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            background: var(--zambian-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .about-story h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--zambian-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-story p {
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+
+        .info-card i {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: var(--gray-600);
+        }
+
+        .mission-vision {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mission-card, .vision-card {
+            padding: 2rem;
+            border-radius: 1rem;
+            color: white;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, var(--zambian-green), #166030);
+        }
+
+        .vision-card {
+            background: linear-gradient(135deg, var(--zambian-orange), #d97005);
+        }
+
+        .mission-card i, .vision-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            border: 2px solid var(--zambian-green);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+
+        .value-card i {
+            font-size: 1.5rem;
+            color: var(--zambian-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card h4 {
+            font-weight: 600;
+            color: var(--zambian-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .value-card p {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--gray-50);
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--zambian-green);
+        }
+
+        .service-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(25,128,56,0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 1.5rem;
+            color: var(--zambian-green);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .service-feature {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .service-feature i {
+            color: var(--zambian-green);
+            margin-right: 0.5rem;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--zambian-green), var(--zambian-orange));
+            padding: 2rem;
+            border-radius: 1rem;
+            color: white;
+        }
+
+        /* Blog Section */
+        .blog {
+            background: white;
+        }
+
+        .blog-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--gray-50);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--zambian-green);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .article-card p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: var(--zambian-green);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: #166030;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--gray-50);
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .portfolio-header h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--gray-900);
+        }
+
+        .portfolio-category {
+            padding: 0.25rem 0.75rem;
+            background: rgba(25,128,56,0.1);
+            color: var(--zambian-green);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 9999px;
+        }
+
+        .portfolio-card p {
+            color: var(--gray-600);
+            margin-bottom: 0.75rem;
+        }
+
+        .portfolio-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--zambian-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(25,128,56,0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            color: var(--zambian-green);
+            font-size: 1.25rem;
+        }
+
+        .contact-details h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        .contact-details a {
+            color: var(--zambian-green);
+            text-decoration: none;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+        }
+
+        .social-links h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-button {
+            width: 3rem;
+            height: 3rem;
+            background: var(--zambian-green);
+            color: white;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-button:hover {
+            background: #166030;
+        }
+
+        .contact-form {
+            background: var(--gray-50);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--zambian-green);
+            box-shadow: 0 0 0 3px rgba(25,128,56,0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--zambian-green);
+            color: white;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #166030;
+        }
+
+        .privacy-notice {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(25,128,56,0.1);
+            border-radius: 0.5rem;
+        }
+
+        .privacy-notice .notice-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--zambian-green);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .privacy-notice p {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .footer-brand h3 {
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .footer-brand .tagline {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            line-height: 1.7;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--zambian-green);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .footer-contact-item i {
+            color: var(--zambian-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #9ca3af;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: #9ca3af;
+            font-size: 1.25rem;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: white;
+        }
+
+        /* Scroll to Top */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--zambian-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .scroll-to-top:hover {
+            background: #166030;
+            box-shadow: 0 10px 25px rgba(25,128,56,0.3);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .section-title h2 {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="zambian-flag-accent"></div>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-circle gradient-bg">C</div>
+                    <div class="logo-text">
+                        <h1>Chrispine Tech</h1>
+                        <p>🇿🇲 Made in Zambia</p>
+                    </div>
+                </div>
+                
+                <div class="nav-links">
+                    <button onclick="scrollToSection('home')" id="nav-home">Home</button>
+                    <button onclick="scrollToSection('about')" id="nav-about">About</button>
+                    <button onclick="scrollToSection('services')" id="nav-services">Services</button>
+                    <button onclick="scrollToSection('blog')" id="nav-blog">Blog</button>
+                    <button onclick="scrollToSection('gallery')" id="nav-gallery">Gallery</button>
+                    <button onclick="scrollToSection('contact')" id="nav-contact">Contact</button>
+                </div>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="mobile-nav-links">
+                    <button onclick="scrollToSection('home'); toggleMobileMenu()">Home</button>
+                    <button onclick="scrollToSection('about'); toggleMobileMenu()">About</button>
+                    <button onclick="scrollToSection('services'); toggleMobileMenu()">Services</button>
+                    <button onclick="scrollToSection('blog'); toggleMobileMenu()">Blog</button>
+                    <button onclick="scrollToSection('gallery'); toggleMobileMenu()">Gallery</button>
+                    <button onclick="scrollToSection('contact'); toggleMobileMenu()">Contact</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero hero-pattern">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-flag"></i>
+                        <span>Proudly Zambian 🇿🇲</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Welcome to<br>
+                        <span class="highlight">Chrispine Tech</span> Solution
+                    </h1>
+                    <p class="hero-subtitle">
+                        "Innovating the Future, One Code at a Time"
+                    </p>
+                    <div class="hero-description">
+                        <p>Hi, I'm <strong>Bwalya Chrispine</strong>, also known as <strong>The Chris</strong>. I'm a 24-year-old Computer Science student at Supershine University in Zambia. From coding and web design to game development and creative digital solutions, I'm passionate about technology and its power to connect people.</p>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('services')">
+                            <i class="fas fa-rocket" style="margin-right: 0.5rem;"></i>
+                            Explore My Work
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('contact')">
+                            <i class="fas fa-handshake" style="margin-right: 0.5rem;"></i>
+                            Let's Connect
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="hero-image-container gradient-bg">
+                        <img src="profile.jpg" alt="Chrispine - The Chris">
+                        <div class="status-badge">
+                            <div class="status-dot"></div>
+                            <span class="status-text">Available for Projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Who I Am</h2>
+                <div class="accent-line"></div>
+                <p>My journey from Chiengi, Luapula Province to becoming a tech innovator in Lusaka</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content">
+                    <div class="about-story">
+                        <h3>My Story</h3>
+                        <p>My name is <strong>Bwalya Chrispine</strong>, but most people call me <strong>The Chris</strong>. I was born on 05 October 2001, in Luapula, Zambia, and I grew up in Chiengi, Luapula Province.</p>
+                        <p>Currently, I am pursuing a Bachelor of Computer Science at Supershine University, where I'm building both academic knowledge and practical skills in technology.</p>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <i class="fas fa-birthday-cake" style="color: var(--zambian-orange);"></i>
+                            <h4>Age</h4>
+                            <p>24 years old</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-graduation-cap" style="color: var(--zambian-green);"></i>
+                            <h4>Education</h4>
+                            <p>Computer Science Student</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-map-marker-alt" style="color: var(--zambian-red);"></i>
+                            <h4>Location</h4>
+                            <p>Lusaka, Zambia 🇿🇲</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-university" style="color: var(--zambian-orange);"></i>
+                            <h4>University</h4>
+                            <p>Supershine University</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>My Mission</h3>
+                        <p>To use my passion for technology, innovation, and design to create solutions that inspire, connect, and empower individuals and businesses.</p>
+                    </div>
+
+                    <div class="vision-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>My Vision</h3>
+                        <p>To become one of Africa's leading young innovators by providing digital solutions that combine creativity, professionalism, and impact.</p>
+                    </div>
+
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Creativity</h4>
+                            <p>Think outside the box</p>
+                        </div>
+                        <div class="value-card" style="border-color: var(--zambian-orange);">
+                            <i class="fas fa-medal" style="color: var(--zambian-orange);"></i>
+                            <h4 style="color: var(--zambian-orange);">Excellence</h4>
+                            <p>Professional quality</p>
+                        </div>
+                        <div class="value-card" style="border-color: var(--zambian-red);">
+                            <i class="fas fa-rocket" style="color: var(--zambian-red);"></i>
+                            <h4 style="color: var(--zambian-red);">Innovation</h4>
+                            <p>Tech that works</p>
+                        </div>
+                        <div class="value-card" style="border-color: var(--gray-800);">
+                            <i class="fas fa-chart-line" style="color: var(--gray-800);"></i>
+                            <h4 style="color: var(--gray-800);">Growth</h4>
+                            <p>Helping others succeed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Services</h2>
+                <div class="accent-line"></div>
+                <p>I specialize in delivering modern, customized digital solutions for businesses and individuals</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Website Design & Development</h3>
+                    <p>Creating professional, responsive, and modern websites tailored to your needs. From simple landing pages to complex web applications.</p>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Responsive Design</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Modern UI/UX</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>SEO Optimized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card" style="border-top-color: var(--zambian-orange);">
+                    <div class="service-icon" style="background: rgba(239,127,0,0.1);">
+                        <i class="fas fa-gamepad" style="color: var(--zambian-orange);"></i>
+                    </div>
+                    <h3>Game Development</h3>
+                    <p>Designing 2D & 3D games for mobile and PC, bringing your creative ideas to life with engaging gameplay and stunning visuals.</p>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-orange);"></i>
+                            <span>2D & 3D Games</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-orange);"></i>
+                            <span>Mobile & PC</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-orange);"></i>
+                            <span>Unity & Unreal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card" style="border-top-color: var(--zambian-red);">
+                    <div class="service-icon" style="background: rgba(222,41,16,0.1);">
+                        <i class="fas fa-desktop" style="color: var(--zambian-red);"></i>
+                    </div>
+                    <h3>Software Solutions</h3>
+                    <p>Custom desktop and mobile applications for personal and business use, designed to streamline your processes and boost productivity.</p>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-red);"></i>
+                            <span>Custom Applications</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-red);"></i>
+                            <span>Cross-Platform</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: var(--zambian-red);"></i>
+                            <span>Business Solutions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card" style="border-top-color: #8b5cf6;">
+                    <div class="service-icon" style="background: rgba(139,92,246,0.1);">
+                        <i class="fas fa-palette" style="color: #8b5cf6;"></i>
+                    </div>
+                    <h3>Graphic Design & Branding</h3>
+                    <p>Logos, posters, business branding kits, and digital artwork that represent your brand's identity and values effectively.</p>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #8b5cf6;"></i>
+                            <span>Logo Design</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #8b5cf6;"></i>
+                            <span>Brand Identity</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #8b5cf6;"></i>
+                            <span>Digital Artwork</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card" style="border-top-color: #3b82f6;">
+                    <div class="service-icon" style="background: rgba(59,130,246,0.1);">
+                        <i class="fas fa-chalkboard-teacher" style="color: #3b82f6;"></i>
+                    </div>
+                    <h3>Consultation & Training</h3>
+                    <p>Personalized mentorship in coding, game design, and digital skills to help you grow in your tech journey.</p>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #3b82f6;"></i>
+                            <span>One-on-One Mentoring</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #3b82f6;"></i>
+                            <span>Coding Bootcamps</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check" style="color: #3b82f6;"></i>
+                            <span>Digital Skills</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-card">
+                    <div class="service-icon" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-handshake" style="color: white;"></i>
+                    </div>
+                    <h3>Ready to Start Your Project?</h3>
+                    <p>Let's discuss your ideas and bring them to life with professional, innovative solutions.</p>
+                    <button class="btn-primary" style="background: white; color: var(--zambian-green); margin-top: 1rem;" onclick="scrollToSection('contact')">
+                        <i class="fas fa-arrow-right" style="margin-right: 0.5rem;"></i>
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tech Blog</h2>
+                <div class="accent-line"></div>
+                <p>Welcome to my tech blog — where I share ideas, tutorials, and insights from my journey in technology</p>
+            </div>
+
+            <div class="blog-grid">
+                <article class="article-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Why Every Business Needs a Website in 2025">
+                    <div class="article-content">
+                        <div class="article-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>January 2025</span>
+                        </div>
+                        <h3>Why Every Business Needs a Website in 2025</h3>
+                        <p>In today's digital landscape, having a strong online presence is crucial for business success. Discover why your business needs a professional website...</p>
+                        <a href="#" class="read-more">
+                            Read More
+                            <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="article-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Top 5 Tools Every Beginner Programmer Should Use">
+                    <div class="article-content">
+                        <div class="article-date" style="color: var(--zambian-orange);">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>December 2024</span>
+                        </div>
+                        <h3>Top 5 Tools Every Beginner Programmer Should Use</h3>
+                        <p>Starting your programming journey? Here are the essential tools that will make your coding experience more productive and enjoyable...</p>
+                        <a href="#" class="read-more" style="color: var(--zambian-orange);">
+                            Read More
+                            <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="article-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="How Gaming Can Inspire Creativity and Problem-Solving">
+                    <div class="article-content">
+                        <div class="article-date" style="color: var(--zambian-red);">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>November 2024</span>
+                        </div>
+                        <h3>How Gaming Can Inspire Creativity and Problem-Solving</h3>
+                        <p>Gaming isn't just entertainment – it's a powerful tool for developing critical thinking, creativity, and problem-solving skills...</p>
+                        <a href="#" class="read-more" style="color: var(--zambian-red);">
+                            Read More
+                            <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary">
+                    <i class="fas fa-blog" style="margin-right: 0.5rem;"></i>
+                    View All Articles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Gallery</h2>
+                <div class="accent-line"></div>
+                <p>My gallery features some of my works, including website designs, games, graphic design projects, and university work</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Website Designs">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>Website Designs</h3>
+                        <span class="portfolio-category">Web Dev</span>
+                    </div>
+                    <p>Modern, responsive websites created for various clients and personal projects.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 1.2k views</span>
+                        <span><i class="fas fa-heart"></i> 89 likes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Games Developed">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>Games Developed</h3>
+                        <span class="portfolio-category" style="background: rgba(239,127,0,0.1); color: var(--zambian-orange);">Gaming</span>
+                    </div>
+                    <p>2D and 3D games for mobile and PC platforms, showcasing interactive gameplay.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 856 views</span>
+                        <span><i class="fas fa-heart"></i> 67 likes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Graphic Design">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>Graphic Design</h3>
+                        <span class="portfolio-category" style="background: rgba(139,92,246,0.1); color: #8b5cf6;">Design</span>
+                    </div>
+                    <p>Brand identities, logos, posters, and digital artwork for various clients.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 943 views</span>
+                        <span><i class="fas fa-heart"></i> 72 likes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="University Projects">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>University Projects</h3>
+                        <span class="portfolio-category" style="background: rgba(59,130,246,0.1); color: #3b82f6;">Academic</span>
+                    </div>
+                    <p>Computer Science projects and assignments from Supershine University.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 634 views</span>
+                        <span><i class="fas fa-heart"></i> 45 likes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Mobile Applications">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>Mobile Applications</h3>
+                        <span class="portfolio-category" style="background: rgba(222,41,16,0.1); color: var(--zambian-red);">Mobile</span>
+                    </div>
+                    <p>Cross-platform mobile applications for Android and iOS devices.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 1.1k views</span>
+                        <span><i class="fas fa-heart"></i> 83 likes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card card-hover">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Personal Projects">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h3>Personal Projects</h3>
+                        <span class="portfolio-category" style="background: rgba(99,102,241,0.1); color: #6366f1;">Innovation</span>
+                    </div>
+                    <p>Experimental projects and innovative solutions exploring new technologies.</p>
+                    <div class="portfolio-stats">
+                        <span><i class="fas fa-eye"></i> 789 views</span>
+                        <span><i class="fas fa-heart"></i> 56 likes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary" style="background: var(--zambian-orange);">
+                    <i class="fas fa-images" style="margin-right: 0.5rem;"></i>
+                    View Full Portfolio
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Let's Connect! 🚀</h2>
+                <div class="accent-line"></div>
+                <p>Ready to bring your ideas to life? Let's discuss your project and create something amazing together.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <p>I'm always excited to work on new projects and collaborate with amazing people. Whether you need a website, mobile app, game development, or just want to chat about tech, feel free to reach out!</p>
+                    </div>
+
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Location</h4>
+                                <p>Lusaka, Zambia 🇿🇲</p>
+                                <p style="font-size: 0.875rem; color: var(--gray-500);">(Originally from Chiengi, Luapula Province)</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-icon" style="background: rgba(239,127,0,0.1);">
+                                <i class="fas fa-envelope" style="color: var(--zambian-orange);"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>bwalyachrispine54@gmail.com</p>
+                            </div>
+    </script>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-icon" style="background: rgba(222,41,16,0.1);">
+                                <i class="fas fa-phone" style="color: var(--zambian-red);"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>+260 973 077 800</p>
+                                <p style="font-size: 0.875rem; color: var(--gray-500);">Alt: +260 769 471 295</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-icon" style="background: rgba(34,197,94,0.1);">
+                                <i class="fab fa-whatsapp" style="color: #22c55e;"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>WhatsApp</h4>
+                                <p>+260 973 077 800</p>
+                                <a href="https://wa.me/260973077800" style="color: #22c55e;">Send Message</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h4>Follow Me</h4>
+                        <div class="social-buttons">
+                            <a href="#" class="social-button" style="background: #0077b5;">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="social-button" style="background: var(--gray-800);">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-button" style="background: #1da1f2;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-button" style="background: #e4405f;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Me a Message</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div>
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Your first name" required>
+                                </div>
+                                <div>
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Your last name" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select id="subject" name="subject" class="form-input">
+                                <option value="">Select a service</option>
+                                <option value="web-development">Website Development</option>
+                                <option value="game-development">Game Development</option>
+                                <option value="software-solutions">Software Solutions</option>
+                                <option value="graphic-design">Graphic Design</option>
+                                <option value="consultation">Consultation & Training</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" rows="5" class="form-input form-textarea" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="privacy-notice">
+                        <div class="notice-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Your information is secure</span>
+                        </div>
+                        <p>I respect your privacy and will never share your personal information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="zambian-flag-accent"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-circle gradient-bg">C</div>
+                        <div>
+                            <h3>Chrispine Tech Solution</h3>
+                            <p class="tagline">🇿🇲 Proudly Zambian</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">Innovating the future with creative technology solutions from the heart of Africa.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <button class="footer-link" onclick="scrollToSection('home')">Home</button>
+                        <button class="footer-link" onclick="scrollToSection('about')">About</button>
+                        <button class="footer-link" onclick="scrollToSection('services')">Services</button>
+                        <button class="footer-link" onclick="scrollToSection('gallery')">Portfolio</button>
+                        <button class="footer-link" onclick="scrollToSection('contact')">Contact</button>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lusaka, Zambia</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>bwalyachrispine54@gmail.com</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+260 973 077 800</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>
+                    <p>© 2025 Chrispine Tech Solution. All Rights Reserved.</p>
+                    <p style="font-size: 0.875rem;">Built with passion & creativity by Bwalya Chrispine (The Chris), Supershine University, Zambia.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            mobileMenu.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        // Smooth scroll to sections
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Active navigation highlighting
+        function updateActiveNav() {
+            const sections = ['home', 'about', 'services', 'blog', 'gallery', 'contact'];
+            const scrollPosition = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const navButton = document.getElementById(`nav-${section}`);
+                
+                if (element && navButton) {
+                    const { offsetTop, offsetHeight } = element;
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        // Remove active class from all nav buttons
+                        sections.forEach(s => {
+                            const btn = document.getElementById(`nav-${s}`);
+                            if (btn) btn.classList.remove('active');
+                        });
+                        // Add active class to current section
+                        navButton.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        // Show/hide scroll to top button
+        function toggleScrollToTop() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Basic validation
+            if (!firstName || !lastName || !email || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Thank you for your message! I will get back to you soon.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', () => {
+            updateActiveNav();
+            toggleScrollToTop();
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+                document.getElementById('mobileOverlay').classList.remove('show');
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateActiveNav();
+            
+            // Set initial active state
+            document.getElementById('nav-home').classList.add('active');
+        });
+    </script>
+</body>
+</html>
